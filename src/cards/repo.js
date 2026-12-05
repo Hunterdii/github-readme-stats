@@ -16,7 +16,7 @@ import {
 import { repoCardLocales } from "../translations.js";
 
 const ICON_SIZE = 16;
-const DESCRIPTION_LINE_WIDTH = 42;
+const DESCRIPTION_LINE_WIDTH = 52;
 const DESCRIPTION_MAX_LINES = 3;
 
 /**
@@ -27,7 +27,7 @@ const DESCRIPTION_MAX_LINES = 3;
  * @returns {string} Wrapped repo description SVG object.
  */
 const getBadgeSVG = (label, textColor) => `
-  <g data-testid="badge" class="badge" transform="translate(244, -23)">
+  <g data-testid="badge" class="badge" transform="translate(312, -23)">
     <rect stroke="${textColor}" stroke-width="1" width="70" height="20" x="-12" y="-14" ry="10" rx="10"></rect>
     <text
       x="23" y="-5"
@@ -153,7 +153,7 @@ const renderRepoCard = (repo, options = {}) => {
   const card = new Card({
     defaultTitle: header.length > 35 ? `${header.slice(0, 35)}...` : header,
     titlePrefixIcon: parseBoolean(show_icons) && icons.contribs,
-    width: 312,
+    width: 380,
     height,
     border_radius,
     colors,
@@ -163,7 +163,7 @@ const renderRepoCard = (repo, options = {}) => {
   card.setHideBorder(hide_border);
   card.setHideTitle(false);
   card.setCSS(`
-    .header { font: 600 14.5px 'Segoe UI', Ubuntu, Sans-Serif !important; }
+    .header { font: 600 16px 'Segoe UI', Ubuntu, Sans-Serif !important; }
     .description { font: 400 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${colors.textColor}; }
     .gray { font: 400 12px 'Segoe UI', Ubuntu, Sans-Serif; fill: ${colors.textColor}; }
     .icon { fill: ${colors.iconColor}; }
